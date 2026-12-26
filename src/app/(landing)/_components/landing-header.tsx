@@ -8,7 +8,7 @@ import { CTA_BUTTON_CLASS } from "@/constants/ui-constant";
 
 import LandingAccount from "./landing-account";
 
-export const GITHUB_URL = "https://github.com/rafinovandi/kanbo-app";
+export const GITHUB_URL = "https://github.com/kanbo-app/Kanbo";
 
 export default function LandingHeader() {
   return (
