@@ -70,6 +70,10 @@ src/
 supabase/
   migrations/     SQL migrations (schema, triggers, RLS, RPC, realtime, storage)
   tests/          pgTAP tests
+openspec/
+  specs/          how the system behaves today
+  changes/        proposed and in-progress changes; finished ones move to archive/
+  config.yaml     project rules for OpenSpec artifacts
 ```
 
 ## Database
