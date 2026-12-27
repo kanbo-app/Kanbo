@@ -33,6 +33,21 @@ For a UI change, try it in the browser in both light and dark mode, and attach a
 - Write commit messages in the style of the history: `type(scope): short summary`, for example `fix(tasks): clamp out-of-range task positions`.
 - Explain the _why_ in the pull request description, not only the _what_.
 
+## Planning with OpenSpec
+
+Larger changes are planned with [OpenSpec](https://openspec.dev/docs) in `openspec/`, next to the code. Small fixes do not need it.
+
+1. **Propose.** On your branch, run `/openspec-propose` in your AI assistant, or `openspec new change <name>` in the repo root. Keep one intent per change.
+2. **Review the plan** (`proposal.md`, `specs/`, `design.md`, `tasks.md`) before writing code.
+3. **Apply.** Tick items in `tasks.md` as they are done, and put the change folder in the same pull request as the code.
+4. **Archive after the merge** with `/openspec-archive-change` or `openspec archive <name>`. This merges the change into `openspec/specs/` and moves it to `openspec/changes/archive/`.
+
+- Run `openspec validate --all --strict` before you open the pull request.
+- Specs grow one change at a time. Do not write specs for existing code you are not changing.
+- Commit all of `openspec/`, including the archive. Do not edit archived changes.
+- Artifacts are written in Indonesian; code identifiers stay in English.
+- This repository is public: no secrets, personal data or details of unfixed vulnerabilities in an artifact.
+
 ## Code conventions
 
 - **Reuse before you write.** Look in `src/components/ui`, `src/components/common`, `src/lib`, `src/hooks` and `src/constants` first. Extend an existing component with a prop instead of copying it.
