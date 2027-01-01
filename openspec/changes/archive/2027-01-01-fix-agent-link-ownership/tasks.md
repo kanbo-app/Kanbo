@@ -13,14 +13,14 @@ Semua path relatif ke root repo. Commit di akhir tiap grup hanya dilakukan kalau
 ## 2. Notifikasi hanya ke link milik member aktif
 
 - [x] 2.1 Di `src/lib/agent/notify.ts` (`sendNotifications`), tambahkan `linked_by` ke select link, ambil `project_members` aktif untuk `linked_by` tersebut di project yang sama, dan buang link yang pembuatnya tidak aktif sebelum mengirim. Verifikasi: `npx tsc --noEmit` dan `npx eslint .` lolos.
-- [ ] 2.2 Uji manual di dev: buat link chat milik member dummy, ubah status member itu menjadi tidak aktif lewat SQL di dev tanpa mencabut link, lalu buat task di project itu. Verifikasi: `notification_log` tidak mencatat pengiriman ke link itu, sedangkan link milik member aktif tetap menerima.
+- [x] 2.2 Uji manual di dev: buat link chat milik member dummy, ubah status member itu menjadi tidak aktif lewat SQL di dev tanpa mencabut link, lalu buat task di project itu. Verifikasi: `notification_log` tidak mencatat pengiriman ke link itu, sedangkan link milik member aktif tetap menerima.
 - [x] 2.3 Commit grup 2 (hanya atas permintaan user).
 
 ## 3. Tebus kode tidak menimpa link member lain
 
 - [x] 3.1 Di `src/lib/agent/link-service.ts` (`linkChat`): tambahkan `is_admin` ke query `stillMember` dan `linked_by` ke query link yang ada. Sebelum mencabut apa pun, kalau ada link di project yang sama milik orang lain dan pembuat kode bukan admin, kembalikan `failure(409, "chat_already_linked", ...)` dengan pesan bahwa chat sudah dihubungkan member lain dan harus dicabut dulu. Link milik sendiri tetap boleh diganti. Verifikasi: `npx tsc --noEmit` dan `npx eslint .` lolos.
 - [x] 3.2 Sesuaikan komentar di `src/hooks/use-agent-links.ts` yang masih menyebut "admins only" karena semua member sekarang bisa melihat link miliknya. Verifikasi: komentar sesuai dengan perilaku `listAgentLinksAction`.
-- [ ] 3.3 Uji manual di dev dengan dua akun dummy dan satu chat Telegram uji: member B menebus kode dengan `chatId` milik member A → 409 `chat_already_linked`, link A tetap aktif, kode B tidak bisa dipakai lagi; admin menebus kode dengan `chatId` yang sama → berhasil dan link A dicabut; B menautkan ulang chat miliknya sendiri → berhasil. Verifikasi: hasil tiap langkah sesuai scenario di `specs/agent-links/spec.md`.
+- [x] 3.3 Uji manual di dev dengan dua akun dummy dan satu chat Telegram uji: member B menebus kode dengan `chatId` milik member A → 409 `chat_already_linked`, link A tetap aktif, kode B tidak bisa dipakai lagi; admin menebus kode dengan `chatId` yang sama → berhasil dan link A dicabut; B menautkan ulang chat miliknya sendiri → berhasil. Verifikasi: hasil tiap langkah sesuai scenario di `specs/agent-links/spec.md`.
 - [x] 3.4 Commit grup 3 (hanya atas permintaan user).
 
 ## 4. Pemeriksaan akhir
