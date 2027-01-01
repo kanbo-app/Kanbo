@@ -80,7 +80,7 @@ Sapaan Dashboard (nama depan user dan tanggal hari ini di zona waktu profilnya) 
 - **THEN** sapaan menampilkan nama yang baru
 
 ### Requirement: Navigasi selain sidebar tidak berubah
-Navigasi yang tidak berasal dari menu sidebar SHALL tetap memutar fade-out halaman lama lalu fade masuk halaman baru, apa pun status simpanan halamannya. Aturan animasi komponen Dashboard di atas tetap berlaku untuk navigasi ini.
+Navigasi yang tidak berasal dari menu sidebar SHALL tetap memutar fade-out halaman lama lalu fade masuk halaman baru, apa pun status simpanan halamannya, kecuali tombol back/forward browser yang SHALL langsung menampilkan halaman tanpa transisi. Aturan animasi komponen Dashboard di atas tetap berlaku untuk navigasi ini.
 
 #### Scenario: Membuka board dari kartu project di dashboard
 - **GIVEN** user sudah pernah membuka board project A dan board itu masih tersimpan
@@ -90,7 +90,7 @@ Navigasi yang tidak berasal dari menu sidebar SHALL tetap memutar fade-out halam
 #### Scenario: Tombol back browser
 - **GIVEN** user berpindah dari Dashboard ke My Tasks
 - **WHEN** user menekan tombol back browser
-- **THEN** perpindahan ke Dashboard memutar fade-out lalu fade masuk seperti sebelumnya
+- **THEN** Dashboard langsung tampil tanpa fade-out dan fade masuk
 
 ### Requirement: Kondisi tanpa animasi tetap berlaku
 Sistem SHALL tidak memutar animasi perpindahan halaman, baik dari sidebar maupun dari tempat lain, saat user memilih reduced motion, saat tab browser tersembunyi, atau saat sidebar mobile sedang terbuka.

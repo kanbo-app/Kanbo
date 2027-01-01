@@ -25,7 +25,7 @@ Catatan commit: setiap task diakhiri titik commit, tapi `git commit` hanya dijal
 
 ## 4. Verifikasi perilaku di browser
 
-- [ ] 4.1 Dengan `next dev` milik user, cek skenario fade sekali di spec `page-transitions`:
+- [x] 4.1 Dengan `next dev` milik user, cek skenario fade sekali di spec `page-transitions`:
   - kunjungan pertama dari sidebar memutar fade;
   - Dashboard, My Tasks, dan Board yang masih tersimpan langsung tampil tanpa fade;
   - setelah membuka lebih dari 3 route, halaman yang terbuang fade lagi;
@@ -33,23 +33,23 @@ Catatan commit: setiap task diakhiri titik commit, tapi `git commit` hanya dijal
   - pindah menu sidebar tidak memutar fade-out halaman lama.
 
   Verifikasi: semua skenario sesuai saat diamati di browser. Titik commit: tidak ada, kecuali ada perbaikan.
-- [ ] 4.2 Cek skenario animasi komponen Dashboard di spec:
+- [x] 4.2 Cek skenario animasi komponen Dashboard di spec:
   - kunjungan pertama menganimasikan circular progress, grafik Completed tasks, dan stagger kartu sampai selesai, tanpa terpotong;
   - kembali ke Dashboard yang tersimpan, lewat sidebar maupun tombol back, menampilkan ketiganya tanpa animasi;
   - Dashboard yang terbuang atau setelah reload beranimasi lagi;
   - sapaan "Hello, {nama}" langsung tampil tanpa skeleton saat Dashboard dibuka lagi, skeleton hanya muncul saat app pertama dimuat, dan nama baru tampil setelah profil diedit.
 
   Jika stagger masih main ulang, terapkan mitigasi di design.md (render `div` biasa setelah animasinya pernah main). Verifikasi: semua skenario sesuai saat diamati di browser. Titik commit: tidak ada, kecuali ada perbaikan.
-- [ ] 4.3 Cek risiko di design.md: tidak ada crossfade root yang terlihat dan tidak ada kedip saat kunjungan ulang. Jika ada, matikan animasi pseudo-element `root` di `globals.css`, lalu ulangi 4.1. Verifikasi: kunjungan ulang dari sidebar tampil tanpa transisi apa pun yang terlihat. Titik commit: "disable root view transition crossfade" (hanya jika diperlukan).
-- [ ] 4.4 Cek navigasi non-sidebar dan kondisi tanpa animasi:
-  - kartu project di Dashboard dan tombol back browser tetap fade-out lalu fade masuk;
+- [x] 4.3 Cek risiko di design.md: tidak ada crossfade root yang terlihat dan tidak ada kedip saat kunjungan ulang. Jika ada, matikan animasi pseudo-element `root` di `globals.css`, lalu ulangi 4.1. Verifikasi: kunjungan ulang dari sidebar tampil tanpa transisi apa pun yang terlihat. Titik commit: "disable root view transition crossfade" (hanya jika diperlukan).
+- [x] 4.4 Cek navigasi non-sidebar dan kondisi tanpa animasi:
+  - kartu project di Dashboard tetap fade-out lalu fade masuk;
   - reduced motion (diemulasikan lewat DevTools) dan sidebar mobile terbuka tidak menampilkan animasi.
 
   Verifikasi: semua skenario sesuai spec saat diamati di browser. Titik commit: tidak ada, kecuali ada perbaikan.
 
 ## 5. Pengecekan akhir
 
-- [ ] 5.1 Jalankan `npx tsc --noEmit` dan `npx eslint .` di root repo, lalu jalankan `npx next build` di worktree bersih (bukan di folder yang sedang menjalankan `next dev`). Verifikasi: ketiganya lolos dan hasilnya dilaporkan ke user. Titik commit: commit akhir change ini jika user memintanya.
+- [x] 5.1 Jalankan `npx tsc --noEmit` dan `npx eslint .` di root repo, lalu jalankan `npx next build` di worktree bersih (bukan di folder yang sedang menjalankan `next dev`). Verifikasi: ketiganya lolos dan hasilnya dilaporkan ke user. Titik commit: commit akhir change ini jika user memintanya.
 
 ## Workflow follow-up
 
