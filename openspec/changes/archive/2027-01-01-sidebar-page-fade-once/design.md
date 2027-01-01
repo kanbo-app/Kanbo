@@ -107,6 +107,7 @@ Tidak ada dependency baru.
 
 ## Risks / Trade-offs
 
+- [Tombol back/forward browser tidak memutar transisi, karena React merender navigasi secara sinkron selama event `popstate` ditangani.] → Diterima. Halaman langsung tampil dan browser memulihkan posisi scroll. Memaksa transisi butuh kode tambahan di luar router.
 - [Sapaan bergantung pada sidebar yang memuat profil. Saat app pertama dimuat, skeleton sapaan bisa tampil sedikit lebih lama, sampai sidebar selesai dan efek `AuthStoreProvider` berjalan.] → Diterima, karena hanya terjadi sekali per load. Sebelumnya sapaan juga menunggu profil dari server.
 - [Jika `AuthStoreProvider` mengosongkan store saat keluar dari area dashboard (sign out), sapaan kembali ke skeleton.] → Sesuai harapan, karena saat itu user memang keluar.
 
@@ -115,7 +116,7 @@ Tidak ada dependency baru.
 - [`setShown(true)` di ref callback memicu satu render ulang tepat setelah halaman muncul.] → Render ulang itu hanya mengganti props `ViewTransition` yang sudah tidak berpengaruh (animasi `enter` sudah dipilih saat commit pertama) dan tidak mengubah DOM.
 - [Dugaan penyebab Board (Keputusan 5) belum terbukti. Board bisa tetap fade setelah dipindah, misalnya kalau Next membuat ulang seluruh segmen `projects/[id]` di setiap navigasi.] → Jika masih fade setelah task 2.3, berhenti dan telusuri cara Next menyimpan segmen dinamis sebelum mengubah rancangan.
 - [Pemindahan ke `page.tsx` membuat header Board tampil sebelum pemeriksaan akses selesai, sementara isi Board masih kosong (`fallback={null}`).] → Halaman 403/404 tetap menggantikan seluruh segmen saat `forbidden()`/`notFound()` dipanggil. Cek bahwa project milik orang lain tetap menampilkan halaman 403.
-- [Motion mungkin tetap memutar stagger saat Activity menampilkan halaman lagi walau `initial` sudah `false`.] → Cek di browser. Jika masih main, render `div` biasa (tanpa `motion`) setelah animasinya pernah main.
+- [Motion mungkin tetap memutar stagger saat Activity menampilkan halaman lagi walau `initial` sudah `false`.] → Terbukti di browser: opacity pembungkus daftar main ulang, sedangkan kartunya tidak. Varian pembungkus di `dashboard-content.tsx` tidak lagi memakai opacity, jadi hanya kartu yang beranimasi. Mengganti ke `div` biasa ditolak karena grafik di dalamnya ikut dibuat ulang.
 - [Jika user pindah halaman sebelum animasi komponen selesai, callback selesai tidak terpanggil dan animasinya main lagi di kunjungan berikutnya.] → Diterima. Kejadian ini jarang (animasinya di bawah 1,5 detik) dan tetap hanya sampai animasi itu selesai sekali.
 - [Saat data Dashboard berubah setelah animasi pertama (misalnya refetch), ring dan grafik berganti nilai tanpa animasi.] → Diterima, karena konsisten dengan tujuan "halaman yang tersimpan diam".
 

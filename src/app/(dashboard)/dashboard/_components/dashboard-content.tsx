@@ -16,6 +16,8 @@ import DashboardProgress from "./dashboard-progress";
 import DashboardProjects from "./dashboard-projects";
 import DashboardStatBoxes from "./dashboard-stats";
 
+const DASHBOARD_LIST = { hidden: {}, visible: { transition: STAGGER_LIST.visible.transition } };
+
 // With projects: stat boxes and the two cards. Without: the empty state.
 export default function DashboardContent() {
   const { data: stats, isLoading, isError } = useDashboardStats();
@@ -47,7 +49,7 @@ export default function DashboardContent() {
   return (
     <MotionConfig reducedMotion="user">
       <motion.div
-        variants={STAGGER_LIST}
+        variants={DASHBOARD_LIST}
         initial={active ? "hidden" : false}
         animate="visible"
         className="flex flex-col gap-6"
